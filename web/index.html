@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>McFaithful</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f4ef;
+        --panel: #fffefa;
+        --text: #201b16;
+        --muted: #6f665d;
+        --line: #ded6cb;
+        --brand: #d21f2f;
+        --gold: #f4bc21;
+        --ok: #16835f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+
+      .app {
+        width: min(720px, 100%);
+        margin: 0 auto;
+        padding: 18px 16px 36px;
+      }
+
+      header {
+        padding: 14px 0 18px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.1;
+      }
+
+      .tagline {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .search {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      input,
+      select,
+      button {
+        width: 100%;
+        min-height: 46px;
+        border-radius: 8px;
+        font: inherit;
+      }
+
+      input,
+      select {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--text);
+        padding: 0 12px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 104px 104px 104px;
+        gap: 10px;
+      }
+
+      button {
+        border: 0;
+        background: var(--brand);
+        color: white;
+        font-weight: 700;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+      }
+
+      .secondary {
+        background: #201b16;
+      }
+
+      .login {
+        background: var(--ok);
+      }
+
+      .status {
+        min-height: 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        width: auto;
+        min-height: 34px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .results {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .deal {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        padding: 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .rank {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #3a2600;
+        font-weight: 800;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.35;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .price {
+        color: var(--brand);
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .open {
+        width: auto;
+        min-height: 36px;
+        padding: 0 12px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--brand);
+        border-radius: 8px;
+        color: var(--brand);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .empty {
+        margin-top: 14px;
+        padding: 16px;
+        color: var(--muted);
+        background: var(--panel);
+        border: 1px dashed var(--line);
+        border-radius: 8px;
+      }
+
+      details {
+        padding: 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 13px ui-monospace, SFMono-Regular, Consolas, monospace;
+        resize: vertical;
+      }
+
+      .state-actions {
+        display: grid;
+        grid-template-columns: 1fr 116px;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .option input {
+        width: auto;
+        min-height: auto;
+      }
+
+      @media (max-width: 480px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>McFaithful</h1>
+        <p class="tagline">麦当劳闲鱼低价链接搜索</p>
+      </header>
+
+      <section class="search">
+        <label for="keyword">商品关键词</label>
+        <input id="keyword" value="麦当劳 板烧鸡腿堡 套餐 代下单" autocomplete="off" />
+        <div class="chips">
+          <button class="chip" data-keyword="麦当劳 代下单">麦当劳 代下单</button>
+          <button class="chip" data-keyword="麦当劳 套餐券">套餐券</button>
+          <button class="chip" data-keyword="麦当劳 板烧鸡腿堡 套餐 代下单">板烧套餐</button>
+        </div>
+        <div class="row">
+          <select id="limit" aria-label="结果数量">
+            <option value="10">最便宜 10 个</option>
+            <option value="5">最便宜 5 个</option>
+            <option value="20">最便宜 20 个</option>
+          </select>
+          <button id="loginButton" class="login">登录</button>
+          <button id="searchButton">搜索</button>
+          <button id="debugButton" class="secondary">调试</button>
+        </div>
+        <label class="option">
+          <input id="headlessToggle" type="checkbox" />
+          后台搜索，稳定后再开启
+        </label>
+        <div id="status" class="status">当前使用可见浏览器搜索。登录窗口关闭后，点搜索即可。</div>
+      </section>
+
+      <details>
+        <summary>导入闲鱼登录态 JSON</summary>
+        <textarea id="stateText" placeholder="粘贴 Chrome 扩展导出的闲鱼登录态 JSON，或 Playwright storage_state JSON"></textarea>
+        <div class="state-actions">
+          <input id="stateFile" type="file" accept=".json,application/json" />
+          <button id="importStateButton" class="secondary">导入</button>
+        </div>
+      </details>
+
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+
+    <script>
+      const keywordInput = document.querySelector("#keyword");
+      const limitSelect = document.querySelector("#limit");
+      const loginButton = document.querySelector("#loginButton");
+      const searchButton = document.querySelector("#searchButton");
+      const debugButton = document.querySelector("#debugButton");
+      const headlessToggle = document.querySelector("#headlessToggle");
+      const statusEl = document.querySelector("#status");
+      const resultsEl = document.querySelector("#results");
+      const chips = document.querySelectorAll(".chip");
+      const stateText = document.querySelector("#stateText");
+      const stateFile = document.querySelector("#stateFile");
+      const importStateButton = document.querySelector("#importStateButton");
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+      }
+
+      function clearResults() {
+        resultsEl.innerHTML = "";
+      }
+
+      function renderDeal(deal, index) {
+        const article = document.createElement("article");
+        article.className = "deal";
+        article.innerHTML = `
+          <div class="rank">${index + 1}</div>
+          <div>
+            <p class="title"></p>
+            <div class="meta">
+              <span class="price"></span>
+              <a class="open" target="_blank" rel="noopener">打开链接</a>
+            </div>
+          </div>
+        `;
+        article.querySelector(".title").textContent = deal.title || "未命名商品";
+        article.querySelector(".price").textContent = deal.price_text || `¥${Number(deal.price).toFixed(2)}`;
+        article.querySelector(".open").href = deal.url;
+        resultsEl.appendChild(article);
+      }
+
+      async function search(debug = false) {
+        const keyword = keywordInput.value.trim();
+        if (!keyword) {
+          setStatus("先输入一个麦当劳商品关键词。");
+          return;
+        }
+
+        searchButton.disabled = true;
+        debugButton.disabled = true;
+        clearResults();
+        const visible = debug || !headlessToggle.checked;
+        setStatus(visible ? "正在打开可见浏览器搜索，抓到结果后会自动关闭。" : "正在后台打开闲鱼搜索，可能需要几十秒。");
+
+        try {
+          const endpoint = debug ? "/api/debug" : "/api/search";
+          const headful = visible ? "&headful=true" : "&headful=false";
+          const url = `${endpoint}?q=${encodeURIComponent(keyword)}&max_results=${limitSelect.value}${headful}`;
+          const response = await fetch(url);
+          const payload = await response.json();
+
+          if (!payload.ok) {
+            throw new Error(payload.hint || payload.error || "搜索失败");
+          }
+
+          if (!payload.results.length) {
+            const rawCount = payload.candidate_count ?? 0;
+            const extra = debug ? `抓到 ${rawCount} 个原始候选，但没有通过价格和链接过滤。` : "";
+            resultsEl.innerHTML = `<div class="empty">没有找到可排序的候选链接。${extra} 可以点“调试”看看闲鱼页面是否需要登录。</div>`;
+            setStatus(debug ? `没有结果。原始候选：${rawCount}` : "没有结果。");
+            return;
+          }
+
+          payload.results.forEach(renderDeal);
+          if (debug) {
+            setStatus(`抓到 ${payload.candidate_count} 个原始候选，筛出 ${payload.ranked_count} 个可排序链接。`);
+          } else {
+            setStatus(`找到 ${payload.count} 个候选链接，已按价格从低到高排列。`);
+          }
+        } catch (error) {
+          resultsEl.innerHTML = `<div class="empty"></div>`;
+          resultsEl.querySelector(".empty").textContent = error.message;
+          setStatus("搜索失败。");
+        } finally {
+          searchButton.disabled = false;
+          debugButton.disabled = false;
+        }
+      }
+
+      async function startLogin() {
+        loginButton.disabled = true;
+        setStatus("正在打开 Edge 登录窗口。登录完成后关闭窗口，再回来搜索。");
+        try {
+          const response = await fetch("/api/login/start?timeout_seconds=300");
+          const payload = await response.json();
+          if (!payload.ok) throw new Error(payload.error || "打开登录窗口失败");
+          setStatus(payload.message);
+        } catch (error) {
+          setStatus(error.message);
+        } finally {
+          loginButton.disabled = false;
+        }
+      }
+
+      async function refreshStateStatus() {
+        try {
+          const response = await fetch("/api/state/status");
+          const payload = await response.json();
+          if (payload.ok && payload.exists) {
+            setStatus(`已找到登录态 JSON：${payload.path}。可以直接搜索。`);
+          }
+        } catch {
+          // Ignore status failures; search still reports concrete errors.
+        }
+      }
+
+      async function importState() {
+        const content = stateText.value.trim();
+        if (!content) {
+          setStatus("先粘贴或选择登录态 JSON 文件。");
+          return;
+        }
+        importStateButton.disabled = true;
+        try {
+          const response = await fetch("/api/state/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content }),
+          });
+          const payload = await response.json();
+          if (!payload.ok) throw new Error(payload.error || "导入失败");
+          setStatus(payload.message);
+        } catch (error) {
+          setStatus(error.message);
+        } finally {
+          importStateButton.disabled = false;
+        }
+      }
+
+      loginButton.addEventListener("click", startLogin);
+      searchButton.addEventListener("click", () => search(false));
+      debugButton.addEventListener("click", () => search(true));
+      importStateButton.addEventListener("click", importState);
+      stateFile.addEventListener("change", async () => {
+        const file = stateFile.files && stateFile.files[0];
+        if (!file) return;
+        stateText.value = await file.text();
+      });
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          keywordInput.value = chip.dataset.keyword;
+          search(false);
+        });
+      });
+      keywordInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") search(false);
+      });
+      refreshStateStatus();
+    </script>
+  </body>
+</html>
